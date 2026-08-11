@@ -1,4 +1,5 @@
 # .NET Backend Blueprint
+
 A comprehensive .NET 10 backend template using Aspire for local development and deployment to Azure. This template provides a modern, cloud-ready API with authentication, authorization and database integration.
 
 **Video Walkthrough**: [Watch the full tutorial on YouTube](https://youtu.be/EfKC_9I1YiM)
@@ -29,10 +30,13 @@ Before getting started, ensure you have the following tools installed:
 
 1. **Navigate to the root directory** of the project
 2. **Run the application** using Aspire:
+
    ```bash
    dotnet run --project src/adLotfBuildMaker.AppHost
    ```
+
    Or alternatively:
+
    ```bash
    aspire run
    ```
@@ -79,21 +83,27 @@ If you need to manage Keycloak realm, clients, scopes, or users:
 To export the Keycloak realm configuration (useful for backup or version control):
 
 1. **Find the Keycloak volume name** assigned by Aspire:
+
    ```bash
    docker volume ls
    ```
+
    Look for a volume name similar to `adlotfbuildmaker.apphost-<hash>-keycloak-data`
 
 2. **Stop the running Keycloak container** (if any):
+
    ```bash
    docker ps
    ```
+
    Find the Keycloak container ID, then stop it:
+
    ```bash
    docker stop <keycloak-container-id>
    ```
 
 3. **Run the export command** (replace `<keycloak-volume-name>` with the actual volume name):
+
    ```bash
    docker run --rm -v <keycloak-volume-name>:/opt/keycloak/data -v "${PWD}\kc-export:/export" -e KC_DB=dev-file quay.io/keycloak/keycloak:26.4 export --realm adlotfbuildmaker --dir /export --users realm_file
    ```
@@ -105,6 +115,7 @@ To export the Keycloak realm configuration (useful for backup or version control
 ### Deploy with Aspire
 
 1. **Deploy to Azure**:
+
    ```bash
    aspire deploy
    ```
@@ -115,6 +126,7 @@ To export the Keycloak realm configuration (useful for backup or version control
    - Provide environment-specific configuration
 
 The deployment will provision:
+
 - Azure Container Apps Environment
 - Azure Container Apps for the API backend
 - Azure Container Apps for Keycloak
@@ -177,16 +189,19 @@ While `aspire deploy` is great for manual deployments, you can set up automated 
 To set up GitHub Actions with Azure Developer CLI:
 
 1. **Install Azure Developer CLI** if not already installed:
+
    ```bash
    winget install microsoft.azd
    ```
 
 2. **Initialize the Azure Developer CLI project**:
+
    ```bash
    azd init
    ```
 
 3. **Run the pipeline configuration command**:
+
    ```bash
    azd pipeline config --provider github
    ```
@@ -196,7 +211,7 @@ To set up GitHub Actions with Azure Developer CLI:
    - Azure authentication (Federated Identity recommended)
    - Deployment settings and environments
 
-4. **Commit and push** your changes to trigger the pipeline
+5. **Commit and push** your changes to trigger the pipeline
 
 ## Project Structure
 
@@ -248,6 +263,7 @@ Features/
 ### Key Principles
 
 This approach promotes:
+
 - **Self-contained operations** - Each endpoint contains its complete logic flow
 - **Feature cohesion** - All related operations are grouped together
 - **Minimal dependencies** - Each operation only depends on what it needs
@@ -282,7 +298,6 @@ The template supports the following parameters:
 
 - `-n|--name`: Name of the project (default: current directory name)
 
-
 ## Configuration
 
 ### Local Development
@@ -290,6 +305,7 @@ The template supports the following parameters:
 The template uses Keycloak for local authentication. Configuration is handled automatically through Aspire service discovery.
 
 **Key features enabled for local development:**
+
 - **Global error handling** - Consistent error responses across all endpoints
 - **CORS configuration** - Properly configured for local development
 - **Health checks** - Built-in health monitoring endpoints
@@ -298,10 +314,10 @@ The template uses Keycloak for local authentication. Configuration is handled au
 ### Production
 
 In production (Azure), the following are automatically configured:
+
 - Managed Identity for secure service-to-service communication
 - Azure Database for PostgreSQL
 - Container Apps for scalable hosting
-
 
 ## License
 
