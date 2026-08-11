@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "src/adLotfBuildMaker.AppHost/adLotfBuildMaker.AppHost.csproj"
+  }
+}
