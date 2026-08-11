@@ -24,7 +24,7 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger)
             statusCode: StatusCodes.Status500InternalServerError,
             extensions: new Dictionary<string, object?>
             {
-                        {"traceId", traceId.ToString()}
+                {"traceId", traceId.ToString()}
             }
         ).ExecuteAsync(httpContext);
 
