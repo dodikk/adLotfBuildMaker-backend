@@ -1,12 +1,11 @@
 using Azure.Identity;
 using adLotfBuildMaker.Api.Data;
-using adLotfBuildMaker.Api.Features.Items;
 using adLotfBuildMaker.Api.Shared.Cors;
 using adLotfBuildMaker.Api.Shared.ErrorHandling;
 using adLotfBuildMaker.Api.Shared.OpenApi;
 using adLotfBuildMaker.Api.Shared.Authentication;
 using Microsoft.AspNetCore.HttpLogging;
-using adLotfBuildMaker.Api.Features.Categories;
+using adLotfBuildMaker.Api.Features.Runes;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,17 +22,19 @@ var credential = new DefaultAzureCredential(new DefaultAzureCredentialOptions
 builder.AddadLotfBuildMakerNpgsql<adLotfBuildMakerContext>("adLotfBuildMakerDB", credential);
 
 // Configure authentication options with validation
-builder.Services.AddOptions<AuthOptions>()
-                .Bind(builder.Configuration.GetSection(AuthOptions.SectionName))
-                .ValidateDataAnnotations()
-                .ValidateOnStart();
+builder.Services
+    .AddOptions<AuthOptions>()
+    .Bind(builder.Configuration.GetSection(AuthOptions.SectionName))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
 
 // Register the JWT Bearer options configurator first
 builder.Services.ConfigureOptions<JwtBearerOptionsSetup>();
 
 // Then add the authentication services
-builder.Services.AddAuthentication()
-                .AddJwtBearer();
+builder.Services
+    .AddAuthentication()
+    .AddJwtBearer();
 
 builder.Services.AddAuthorizationBuilder();
 
@@ -57,8 +58,8 @@ var app = builder.Build();
 app.UseCors();
 
 app.MapDefaultEndpoints();
-app.MapItems();
-app.MapCategories();
+app.MapRunesApi();
+// app.MapCategories();
 
 app.UseHttpLogging();
 

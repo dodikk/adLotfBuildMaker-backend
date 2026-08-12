@@ -6,6 +6,7 @@ namespace adLotfBuildMaker.Api.Features.Items.GetItems;
 
 public static class GetItemsEndpoint
 {
+    // var group = app.MapGroup("/items");
     public static void MapGetItems(this IEndpointRouteBuilder app)
     {
         // GET /items
