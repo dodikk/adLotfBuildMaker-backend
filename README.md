@@ -63,7 +63,7 @@ and a moderate read activity `< 10k reads/second`
 TODO: calculate and guess the number more precisely if needed
 
 ```
-TODO: estimate image uploads
+TODO: estimate image uploads when start implementing them
 ```
 
 ## Scaling approach

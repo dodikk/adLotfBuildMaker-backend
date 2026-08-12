@@ -4,12 +4,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace adLotfBuildMaker.Api.Data;
 
-public class adLotfBuildMakerContext(DbContextOptions<adLotfBuildMakerContext> options)
-    : DbContext(options)
+public class adLotfBuildMakerContext(
+    DbContextOptions<adLotfBuildMakerContext> options
+): DbContext(options)
 {
-    public DbSet<Item> Items => Set<Item>();
+    // public DbSet<Item> Items => Set<Item>();
 
-    public DbSet<Category> Categories => Set<Category>();
+    // public DbSet<Category> Categories => Set<Category>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

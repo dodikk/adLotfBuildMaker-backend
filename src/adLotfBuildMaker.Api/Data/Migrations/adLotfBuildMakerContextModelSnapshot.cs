@@ -22,69 +22,69 @@ namespace adLotfBuildMaker.Api.Data.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("adLotfBuildMaker.Api.Models.Category", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Categories");
-                });
-
-            modelBuilder.Entity("adLotfBuildMaker.Api.Models.Item", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("CategoryId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)");
-
-                    b.Property<string>("LastUpdatedBy")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.Property<decimal>("Price")
-                        .HasPrecision(5, 2)
-                        .HasColumnType("numeric(5,2)");
-
-                    b.Property<DateOnly>("ReleaseDate")
-                        .HasColumnType("date");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CategoryId");
-
-                    b.ToTable("Items");
-                });
-
-            modelBuilder.Entity("adLotfBuildMaker.Api.Models.Item", b =>
-                {
-                    b.HasOne("adLotfBuildMaker.Api.Models.Category", "Category")
-                        .WithMany()
-                        .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Category");
-                });
+            // modelBuilder.Entity("adLotfBuildMaker.Api.Models.Category", b =>
+            //     {
+            //         b.Property<Guid>("Id")
+            //             .ValueGeneratedOnAdd()
+            //             .HasColumnType("uuid");
+            //
+            //         b.Property<string>("Name")
+            //             .IsRequired()
+            //             .HasMaxLength(20)
+            //             .HasColumnType("character varying(20)");
+            //
+            //         b.HasKey("Id");
+            //
+            //         b.ToTable("Categories");
+            //     });
+            //
+            // modelBuilder.Entity("adLotfBuildMaker.Api.Models.Item", b =>
+            //     {
+            //         b.Property<Guid>("Id")
+            //             .ValueGeneratedOnAdd()
+            //             .HasColumnType("uuid");
+            //
+            //         b.Property<Guid>("CategoryId")
+            //             .HasColumnType("uuid");
+            //
+            //         b.Property<string>("Description")
+            //             .IsRequired()
+            //             .HasMaxLength(500)
+            //             .HasColumnType("character varying(500)");
+            //
+            //         b.Property<string>("LastUpdatedBy")
+            //             .IsRequired()
+            //             .HasColumnType("text");
+            //
+            //         b.Property<string>("Name")
+            //             .IsRequired()
+            //             .HasMaxLength(50)
+            //             .HasColumnType("character varying(50)");
+            //
+            //         b.Property<decimal>("Price")
+            //             .HasPrecision(5, 2)
+            //             .HasColumnType("numeric(5,2)");
+            //
+            //         b.Property<DateOnly>("ReleaseDate")
+            //             .HasColumnType("date");
+            //
+            //         b.HasKey("Id");
+            //
+            //         b.HasIndex("CategoryId");
+            //
+            //         b.ToTable("Items");
+            //     });
+            //
+            // modelBuilder.Entity("adLotfBuildMaker.Api.Models.Item", b =>
+            //     {
+            //         b.HasOne("adLotfBuildMaker.Api.Models.Category", "Category")
+            //             .WithMany()
+            //             .HasForeignKey("CategoryId")
+            //             .OnDelete(DeleteBehavior.Cascade)
+            //             .IsRequired();
+            //
+            //         b.Navigation("Category");
+            //     });
 #pragma warning restore 612, 618
         }
     }
