@@ -1,6 +1,5 @@
 using adLotfBuildMaker.Api.Data;
 using adLotfBuildMaker.Api.Features.Runes.Constants;
-using adLotfBuildMaker.Api.Models.Runes;
 
 namespace adLotfBuildMaker.Api.Features.Runes.GetRune;
 

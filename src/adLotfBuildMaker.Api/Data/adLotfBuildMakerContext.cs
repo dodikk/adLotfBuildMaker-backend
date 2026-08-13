@@ -1,5 +1,3 @@
-// using adLotfBuildMaker.Api.Data.Configurations;
-using adLotfBuildMaker.Api.Models;
 using adLotfBuildMaker.Api.Models.GameBuilds;
 using adLotfBuildMaker.Api.Models.Runes;
 using adLotfBuildMaker.Api.Models.Spells;
@@ -14,10 +12,6 @@ public class adLotfBuildMakerContext(
     DbContextOptions<adLotfBuildMakerContext> options
 ): DbContext(options)
 {
-    // public DbSet<Item> Items => Set<Item>();
-
-    // public DbSet<Category> Categories => Set<Category>();
-
     public DbSet<Rune> Runes => Set<Rune>();
     public DbSet<Weapon> Weapons => Set<Weapon>();
     public DbSet<WeaponSocketSlot> SocketSlotsOfWeapon => Set<WeaponSocketSlot>();
