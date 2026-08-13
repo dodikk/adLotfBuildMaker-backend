@@ -9,7 +9,7 @@ namespace adLotfBuildMaker.Api.Features.Runes.CreateRune;
 
 public static class GetSingleRuneEndpoint
 {
-    // GET api/v1/runes/{id}
+    // POST api/v1/runes
     public static void MapCreateSingleRune(this IEndpointRouteBuilder mapGroup)
     {
         mapGroup.MapPost(
