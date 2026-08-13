@@ -10,7 +10,7 @@ public static class GetSingleRuneEndpoint
     public static void MapGetSingleRune(this IEndpointRouteBuilder mapGroup)
     {
         mapGroup.MapGet(
-            "/", 
+            "/{id}", 
             async (
                   Guid id
                 , adLotfBuildMakerContext dbContext

@@ -1,3 +1,5 @@
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
 using adLotfBuildMaker.Api.Data;
 using adLotfBuildMaker.Api.Features.Runes.Constants;
 using adLotfBuildMaker.Api.Models.Runes;
@@ -8,15 +10,22 @@ namespace adLotfBuildMaker.Api.Features.Runes.CreateRune;
 public static class GetSingleRuneEndpoint
 {
     // GET api/v1/runes/{id}
-    public static void MapGetSingleRune(this IEndpointRouteBuilder mapGroup)
+    public static void MapCreateSingleRune(this IEndpointRouteBuilder mapGroup)
     {
         mapGroup.MapPost(
             "/", 
             async (
                   adLotfBuildMakerContext dbContext
                 , CreateRuneRequestDto apiRequest
+                , ClaimsPrincipal user
             ) =>
             {
+                var userEmail = user?.FindFirstValue(JwtRegisteredClaimNames.Email);
+                if (string.IsNullOrEmpty(userEmail))
+                {
+                    return Results.Unauthorized();
+                }
+
                 var idOfNewRune = Guid.NewGuid();
 
                 var newRuneEntity = new Rune
