@@ -1,20 +1,10 @@
 using adLotfBuildMaker.Api.Data;
 using Microsoft.EntityFrameworkCore;
-using adLotfBuildMaker.Api.Models.Runes;
 
 namespace adLotfBuildMaker.Api.Features.Runes.GetRunes;
 
 public static class GetMultipleRunesEndpoint
 {
-    private static bool RuneShapePredicate(Rune dbRune, GetRunesListRequestDto query)
-    {
-        bool result = 
-               query.RuneShape == null
-            || dbRune.RuneShape == query.RuneShape! ;
-
-        return result;
-    }
-
     // GET api/v1/runes?runeShape=radiance
     public static void MapGetMultipleRunes(this IEndpointRouteBuilder mapGroup)
     {
@@ -25,10 +15,11 @@ public static class GetMultipleRunesEndpoint
                 , [AsParameters] GetRunesListRequestDto apiRequest
             ) =>
             {
+                var dbQueryBuilder = new GetMultipleRunesPredicateBuilder(dbContext, apiRequest);
+                var predicate = await dbQueryBuilder.BuildFilterPredicateAsync();
+
                 var result = await dbContext.Runes
-                .Where(
-                    dbRune => RuneShapePredicate(dbRune, apiRequest)
-                )
+                .Where(predicate)
                 .Select(dbRune => 
                     new RuneSummaryDto(
                            Id: dbRune.Id
