@@ -1,3 +1,5 @@
+using adLotfBuildMaker.Api.Features.Runes.CreateRune;
+using adLotfBuildMaker.Api.Features.Runes.DeleteRune;
 using adLotfBuildMaker.Api.Features.Runes.GetRune;
 using adLotfBuildMaker.Api.Features.Runes.GetRunes;
 
@@ -11,10 +13,8 @@ public static class ItemsEndpoints
 
         group.MapGetMultipleRunes();
         group.MapGetSingleRune();
-
-        // ??
-        // group.MapCreateItem();
-        // group.MapUpdateItem();
-        // group.MapDeleteItem();
+        group.MapCreateSingleRune();
+        group.MapUpdateSingleRune();
+        group.MapDeleteRune();
     }
 }
