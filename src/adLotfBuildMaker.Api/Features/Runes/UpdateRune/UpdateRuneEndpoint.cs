@@ -2,7 +2,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using adLotfBuildMaker.Api.Data;
 using adLotfBuildMaker.Api.Features.Items.UpdateRune;
-using Microsoft.AspNetCore.Http.HttpResults;
+using adLotfBuildMaker.Api.Models.Runes;
 
 namespace adLotfBuildMaker.Api.Features.Runes.CreateRune;
 
@@ -34,10 +34,9 @@ public static class UpdateSingleRuneEndpoint
                 }
 
                 existingRune.Name = apiRequest.Name;
-                existingRune.RuneShape = apiRequest.RuneShape;
+                existingRune.RuneShape =  RuneShapesEnumCasting.ParseFromApiString(apiRequest.RuneShape);
                 existingRune.WeaponEffectText = apiRequest.WeaponEffectText;
                 existingRune.ShieldEffectText = apiRequest.ShieldEffectText;
-
 
                 await dbContext.SaveChangesAsync();
 

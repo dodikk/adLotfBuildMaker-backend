@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using adLotfBuildMaker.Api.Models.Runes;
 
 namespace adLotfBuildMaker.Api.Features.Runes.GetRunes;
@@ -15,7 +16,12 @@ public record GetRunesListRequestDto(
     , string Name
     , string WeaponEffectText
     , string ShieldEffectText
-    , RuneShapesEnum RuneShape
+    , [AllowedValues( 
+        "strength_rune"
+      , "dexterity_rune"
+      , "radiance_rune"
+      , "inferno_rune"
+      )] string   RuneShape
  );
 
  

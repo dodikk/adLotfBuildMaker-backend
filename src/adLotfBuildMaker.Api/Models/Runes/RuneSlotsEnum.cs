@@ -2,9 +2,9 @@ namespace adLotfBuildMaker.Api.Models.Runes;
 
 public enum RuneSlotsEnum
 {
-      StrengthRuneSlot
+      UniversalRuneSlot = -1
+    , StrengthRuneSlot = 0
     , DexterityRuneSlot
     , RadianceRuneSlot
-    , InfernoRuneSlot
-    , UniversalRuneSlot
+    , InfernoRuneSlot  
 }

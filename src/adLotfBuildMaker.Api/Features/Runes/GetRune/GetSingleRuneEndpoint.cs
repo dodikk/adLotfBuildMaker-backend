@@ -1,5 +1,6 @@
 using adLotfBuildMaker.Api.Data;
 using adLotfBuildMaker.Api.Features.Runes.Constants;
+using adLotfBuildMaker.Api.Models.Runes;
 
 namespace adLotfBuildMaker.Api.Features.Runes.GetRune;
 
@@ -15,11 +16,25 @@ public static class GetSingleRuneEndpoint
                 , adLotfBuildMakerContext dbContext
             ) =>
             {
-                var result = await dbContext.Runes.FindAsync(id);
-                return result;
+                var dbRune = await dbContext.Runes.FindAsync(id);
+                if (dbRune is null)
+                {
+                    return Results.NotFound();
+                }
+
+                var result = new RuneDetailsDto(
+                      Id: dbRune.Id
+                    , Name: dbRune.Name
+                    , WeaponEffectText: dbRune.WeaponEffectText
+                    , ShieldEffectText: dbRune.ShieldEffectText
+                    , RuneShape: dbRune.RuneShape.ToApiString()
+                );
+
+                return Results.Ok(result);
             }
         )
         .WithName(RuneEndpointNames.GetSingleRune)
-        .Produces<RuneDetailsDto>();
+        .Produces<RuneDetailsDto>()
+        .Produces(StatusCodes.Status404NotFound);
     }
 }

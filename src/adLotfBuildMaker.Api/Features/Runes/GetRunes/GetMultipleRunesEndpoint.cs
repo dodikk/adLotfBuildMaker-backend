@@ -1,4 +1,5 @@
 using adLotfBuildMaker.Api.Data;
+using adLotfBuildMaker.Api.Models.Runes;
 using Microsoft.EntityFrameworkCore;
 
 namespace adLotfBuildMaker.Api.Features.Runes.GetRunes;
@@ -26,7 +27,7 @@ public static class GetMultipleRunesEndpoint
                         ,  Name: dbRune.Name
                         ,  WeaponEffectText: dbRune.WeaponEffectText
                         ,  ShieldEffectText: dbRune.ShieldEffectText
-                        ,  RuneShape: dbRune.RuneShape
+                        ,  RuneShape: dbRune.RuneShape.ToApiString()
                     )
                 )
                 .AsNoTracking()

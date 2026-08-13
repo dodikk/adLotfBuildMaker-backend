@@ -32,7 +32,7 @@ public static class GetSingleRuneEndpoint
                 {
                       Id = idOfNewRune
                     , Name = apiRequest.Name
-                    , RuneShape = apiRequest.RuneShape
+                    , RuneShape = RuneShapesEnumCasting.ParseFromApiString(apiRequest.RuneShape)
                     , WeaponEffectText = apiRequest.WeaponEffectText
                     , ShieldEffectText = apiRequest.ShieldEffectText
                 }; 
@@ -41,7 +41,7 @@ public static class GetSingleRuneEndpoint
                 await dbContext.SaveChangesAsync();
 
                 var result = new CreateRuneResponseDto(
-                    Id: idOfNewRune
+                      Id: idOfNewRune
                     , Name: apiRequest.Name
                     , RuneShape: apiRequest.RuneShape
                     , WeaponEffectText: apiRequest.WeaponEffectText
