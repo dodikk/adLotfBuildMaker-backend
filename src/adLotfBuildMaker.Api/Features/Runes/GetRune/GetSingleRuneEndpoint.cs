@@ -1,4 +1,5 @@
 using adLotfBuildMaker.Api.Data;
+using adLotfBuildMaker.Api.Features.Runes.Constants;
 using adLotfBuildMaker.Api.Models.Runes;
 
 namespace adLotfBuildMaker.Api.Features.Runes.GetRune;
@@ -18,6 +19,8 @@ public static class GetSingleRuneEndpoint
                 var result = await dbContext.Runes.FindAsync(id);
                 return result;
             }
-        ).Produces<RuneDetailsDto>();
+        )
+        .WithName(RuneEndpointNames.GetSingleRune)
+        .Produces<RuneDetailsDto>();
     }
 }
