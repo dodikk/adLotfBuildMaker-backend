@@ -32,7 +32,7 @@ public class GetMultipleRunesPredicateBuilder
         var predicate = PredicateBuilder.New<Rune>();
         predicate = predicate
             .Or(shapePredicae)
-            .Or(weaponPredicate);
+            .Or(weaponPredicate.And(shapePredicae));
 
         return predicate;
     }
