@@ -17,74 +17,330 @@ namespace adLotfBuildMaker.Api.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.8")
+                .HasAnnotation("ProductVersion", "10.0.1")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            // modelBuilder.Entity("adLotfBuildMaker.Api.Models.Category", b =>
-            //     {
-            //         b.Property<Guid>("Id")
-            //             .ValueGeneratedOnAdd()
-            //             .HasColumnType("uuid");
-            //
-            //         b.Property<string>("Name")
-            //             .IsRequired()
-            //             .HasMaxLength(20)
-            //             .HasColumnType("character varying(20)");
-            //
-            //         b.HasKey("Id");
-            //
-            //         b.ToTable("Categories");
-            //     });
-            //
-            // modelBuilder.Entity("adLotfBuildMaker.Api.Models.Item", b =>
-            //     {
-            //         b.Property<Guid>("Id")
-            //             .ValueGeneratedOnAdd()
-            //             .HasColumnType("uuid");
-            //
-            //         b.Property<Guid>("CategoryId")
-            //             .HasColumnType("uuid");
-            //
-            //         b.Property<string>("Description")
-            //             .IsRequired()
-            //             .HasMaxLength(500)
-            //             .HasColumnType("character varying(500)");
-            //
-            //         b.Property<string>("LastUpdatedBy")
-            //             .IsRequired()
-            //             .HasColumnType("text");
-            //
-            //         b.Property<string>("Name")
-            //             .IsRequired()
-            //             .HasMaxLength(50)
-            //             .HasColumnType("character varying(50)");
-            //
-            //         b.Property<decimal>("Price")
-            //             .HasPrecision(5, 2)
-            //             .HasColumnType("numeric(5,2)");
-            //
-            //         b.Property<DateOnly>("ReleaseDate")
-            //             .HasColumnType("date");
-            //
-            //         b.HasKey("Id");
-            //
-            //         b.HasIndex("CategoryId");
-            //
-            //         b.ToTable("Items");
-            //     });
-            //
-            // modelBuilder.Entity("adLotfBuildMaker.Api.Models.Item", b =>
-            //     {
-            //         b.HasOne("adLotfBuildMaker.Api.Models.Category", "Category")
-            //             .WithMany()
-            //             .HasForeignKey("CategoryId")
-            //             .OnDelete(DeleteBehavior.Cascade)
-            //             .IsRequired();
-            //
-            //         b.Navigation("Category");
-            //     });
+            modelBuilder.Entity("adLotfBuildMaker.Api.Models.GameBuilds.Build", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("BodyArmorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid?>("FirstRingId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("HandsArmorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("HeadArmorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("LegsArmorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid?>("NecklaceId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("OffhandWeaponId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("PrimaryWeaponId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("RangeddWeaponId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("SecondRingId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("StatsDexterity")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StatsInferno")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StatsLife")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StatsRadiance")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StatsStamina")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StatsStrength")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Builds");
+                });
+
+            modelBuilder.Entity("adLotfBuildMaker.Api.Models.GameBuilds.EquippedSpell", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("BuildId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("SpellId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BuildId");
+
+                    b.HasIndex("SpellId");
+
+                    b.ToTable("EquippedSpells");
+                });
+
+            modelBuilder.Entity("adLotfBuildMaker.Api.Models.GameBuilds.SocketedWeapon", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("BuildId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsOffhandWeapon")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid>("RuneId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("WeaponId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BuildId");
+
+                    b.HasIndex("RuneId");
+
+                    b.HasIndex("WeaponId");
+
+                    b.ToTable("EquippedWeaponSockets");
+                });
+
+            modelBuilder.Entity("adLotfBuildMaker.Api.Models.Runes.Rune", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("RuneShape")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("ShieldEffectText")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("WeaponEffectText")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Runes");
+                });
+
+            modelBuilder.Entity("adLotfBuildMaker.Api.Models.Spells.Spell", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("RequiredDexterity")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("RequiredInferno")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("RequiredRadiance")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("RequiredStrength")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Spells");
+                });
+
+            modelBuilder.Entity("adLotfBuildMaker.Api.Models.WeaponScaling.WeaponScalingCategory", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("ScalingCategoryValue")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("WeaponId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("WeaponId");
+
+                    b.ToTable("ScalingByWeapon");
+                });
+
+            modelBuilder.Entity("adLotfBuildMaker.Api.Models.WeaponSocketing.WeaponSocketSlot", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("RuneSlot")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("UnlockOrder")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("WeaponId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("WeaponId");
+
+                    b.ToTable("SocketSlotsOfWeapon");
+                });
+
+            modelBuilder.Entity("adLotfBuildMaker.Api.Models.Weapons.Weapon", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("RequiredDexterity")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("RequiredInferno")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("RequiredRadiance")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("RequiredStrength")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("WeaponCategory")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("WeaponTrait")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Weapons");
+                });
+
+            modelBuilder.Entity("adLotfBuildMaker.Api.Models.GameBuilds.EquippedSpell", b =>
+                {
+                    b.HasOne("adLotfBuildMaker.Api.Models.GameBuilds.Build", "Build")
+                        .WithMany()
+                        .HasForeignKey("BuildId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("adLotfBuildMaker.Api.Models.Spells.Spell", "Spell")
+                        .WithMany()
+                        .HasForeignKey("SpellId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Build");
+
+                    b.Navigation("Spell");
+                });
+
+            modelBuilder.Entity("adLotfBuildMaker.Api.Models.GameBuilds.SocketedWeapon", b =>
+                {
+                    b.HasOne("adLotfBuildMaker.Api.Models.GameBuilds.Build", "Build")
+                        .WithMany()
+                        .HasForeignKey("BuildId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("adLotfBuildMaker.Api.Models.Runes.Rune", "Rune")
+                        .WithMany()
+                        .HasForeignKey("RuneId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("adLotfBuildMaker.Api.Models.Weapons.Weapon", "Weapon")
+                        .WithMany()
+                        .HasForeignKey("WeaponId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Build");
+
+                    b.Navigation("Rune");
+
+                    b.Navigation("Weapon");
+                });
+
+            modelBuilder.Entity("adLotfBuildMaker.Api.Models.WeaponScaling.WeaponScalingCategory", b =>
+                {
+                    b.HasOne("adLotfBuildMaker.Api.Models.Weapons.Weapon", "Weapon")
+                        .WithMany()
+                        .HasForeignKey("WeaponId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Weapon");
+                });
+
+            modelBuilder.Entity("adLotfBuildMaker.Api.Models.WeaponSocketing.WeaponSocketSlot", b =>
+                {
+                    b.HasOne("adLotfBuildMaker.Api.Models.Weapons.Weapon", "Weapon")
+                        .WithMany()
+                        .HasForeignKey("WeaponId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Weapon");
+                });
 #pragma warning restore 612, 618
         }
     }
