@@ -12,7 +12,7 @@ public static class UpdateSingleRuneEndpoint
     // PUT api/v1/runes/{id}
     public static void MapUpdateSingleRune(this IEndpointRouteBuilder mapGroup)
     {
-        mapGroup.MapPost(
+        mapGroup.MapPut(
             "/{id}", 
             async (
                   adLotfBuildMakerContext dbContext
