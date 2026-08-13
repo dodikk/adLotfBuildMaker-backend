@@ -13,19 +13,19 @@ public static class DataExtensions
     {
         if (builder.Environment.IsProduction())
         {
-            // builder.AddAzureNpgsqlDbContext<TContext>(
-            //     connectionStringName,
-            //     settings => settings.Credential = credential,
-            //     configureDbContextOptions: options =>
-            //         ConfigureDbContext(options)
-            // );
+            builder.AddAzureNpgsqlDbContext<TContext>(
+                connectionStringName,
+                settings => settings.Credential = credential,
+                configureDbContextOptions: options =>
+                    ConfigureDbContext(options)
+            );
         }
         else
         {
-            // builder.AddNpgsqlDbContext<TContext>(
-            //     connectionStringName,
-            //     configureDbContextOptions: options =>
-            //         ConfigureDbContext(options));
+            builder.AddNpgsqlDbContext<TContext>(
+                connectionStringName,
+                configureDbContextOptions: options =>
+                    ConfigureDbContext(options));
         }
 
         return builder;
@@ -40,38 +40,40 @@ public static class DataExtensions
         await dbContext.Database.MigrateAsync();
     }
 
-    // private static DbContextOptionsBuilder ConfigureDbContext(DbContextOptionsBuilder options)
-    // {
-    //     return options
-    //     .UseSeeding((context, _) =>
-    //     {
-    //         if (!context.Set<Category>().Any())
-    //         {
-    //             SeedCategories(context);
-    //             context.SaveChanges();
-    //         }
-    //
-    //         if (!context.Set<Item>().Any())
-    //         {
-    //             SeedItems(context);
-    //             context.SaveChanges();
-    //         }
-    //     })
-    //     .UseAsyncSeeding(async (context, _, cancellationToken) =>
-    //     {
-    //         if (!context.Set<Category>().Any())
-    //         {
-    //             SeedCategories(context);
-    //             await context.SaveChangesAsync(cancellationToken);
-    //         }
-    //
-    //         if (!context.Set<Item>().Any())
-    //         {
-    //             SeedItems(context);
-    //             await context.SaveChangesAsync(cancellationToken);
-    //         }
-    //     });
-    // }
+    private static DbContextOptionsBuilder ConfigureDbContext(DbContextOptionsBuilder options)
+    {
+        return options;
+
+        // return options
+        // .UseSeeding((context, _) =>
+        // {
+        //     if (!context.Set<Category>().Any())
+        //     {
+        //         SeedCategories(context);
+        //         context.SaveChanges();
+        //     }
+        //
+        //     if (!context.Set<Item>().Any())
+        //     {
+        //         SeedItems(context);
+        //         context.SaveChanges();
+        //     }
+        // })
+        // .UseAsyncSeeding(async (context, _, cancellationToken) =>
+        // {
+        //     if (!context.Set<Category>().Any())
+        //     {
+        //         SeedCategories(context);
+        //         await context.SaveChangesAsync(cancellationToken);
+        //     }
+        //
+        //     if (!context.Set<Item>().Any())
+        //     {
+        //         SeedItems(context);
+        //         await context.SaveChangesAsync(cancellationToken);
+        //     }
+        // });
+    }
     //
     // private static void SeedCategories(DbContext context)
     // {
