@@ -5,7 +5,8 @@ namespace adLotfBuildMaker.Api.Features.Runes.GetRunes;
 
 public record GetRunesListRequestDto(
     // TODO: maybe this should be a list
-    RuneShapesEnum? RuneShape
+      RuneShapesEnum? RuneShape
+    , Guid? WeaponId
 );
 
  public record RuneSummaryDto(
