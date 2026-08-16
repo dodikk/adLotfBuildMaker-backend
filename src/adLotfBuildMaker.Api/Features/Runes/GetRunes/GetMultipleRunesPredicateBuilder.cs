@@ -64,8 +64,12 @@ public class GetMultipleRunesPredicateBuilder
     {
         var predicate = PredicateBuilder.New<Rune>();
         predicate = predicate.Or(dbRune => 
-               _apiRequest.RuneShape == null
-            || dbRune.RuneShape == _apiRequest.RuneShape!
+               string.IsNullOrWhiteSpace(_apiRequest.RuneShape)
+            || (
+                
+                RuneShapesEnumCasting.StringNames.Contains(_apiRequest.RuneShape)
+                && dbRune.RuneShape == RuneShapesEnumCasting.ParseFromApiString(_apiRequest.RuneShape)
+            )
         );
 
         return predicate;
