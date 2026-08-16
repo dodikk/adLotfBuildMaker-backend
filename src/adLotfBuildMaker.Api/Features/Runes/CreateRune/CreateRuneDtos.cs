@@ -1,6 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using adLotfBuildMaker.Api.Models.Runes;
-
 
 namespace adLotfBuildMaker.Api.Features.Runes.CreateRune;
 
@@ -8,12 +6,20 @@ namespace adLotfBuildMaker.Api.Features.Runes.CreateRune;
       [Required][StringLength(50)] string Name
     , [Required][StringLength(1000)] string WeaponEffectText
     , [Required][StringLength(1000)] string ShieldEffectText
-    , [AllowedValues( 
+    , 
+      [AllowedValues( 
         "strength_rune"
       , "dexterity_rune"
       , "radiance_rune"
       , "inferno_rune"
-      )] string RuneShape
+      )]
+      string RuneShape
+      //
+      // TODO: display enum values in swagger
+      // https://medium.com/@vosarat1995/enums-in-openapi-swagger-in-net-9-de8824b1b634
+      // https://medium.com/@vosarat1995/making-your-openapi-swagger-docs-ui-awesome-in-net-9-67fbde6b71b5
+      //
+      // [RegularExpression("^(strength_rune|dexterity_rune|radiance_rune|inferno_rune)")]
  );
 
 public record CreateRuneResponseDto(

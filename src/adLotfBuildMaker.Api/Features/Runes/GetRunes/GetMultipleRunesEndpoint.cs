@@ -1,4 +1,5 @@
 using adLotfBuildMaker.Api.Data;
+using adLotfBuildMaker.Api.Features.Runes.Constants;
 using adLotfBuildMaker.Api.Models.Runes;
 using Microsoft.EntityFrameworkCore;
 
@@ -36,6 +37,12 @@ public static class GetMultipleRunesEndpoint
                 return result;
             }
         )
-        .Produces<List<RuneSummaryDto>>();
+        .Produces<List<RuneSummaryDto>>()
+        .AddOpenApiOperationTransformer((operation, context, cancelToken) =>
+        {
+            // TODO: document enum appropriately, in a dedicated swagger field
+            operation?.Description = RuneEndpointNames.RuneShapeEnumDescription;
+            return Task.CompletedTask;
+        });
     }
 }

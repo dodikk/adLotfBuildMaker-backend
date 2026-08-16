@@ -2,6 +2,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using adLotfBuildMaker.Api.Data;
 using adLotfBuildMaker.Api.Features.Items.UpdateRune;
+using adLotfBuildMaker.Api.Features.Runes.Constants;
 using adLotfBuildMaker.Api.Models.Runes;
 
 namespace adLotfBuildMaker.Api.Features.Runes.CreateRune;
@@ -47,7 +48,13 @@ public static class UpdateSingleRuneEndpoint
         .Produces(StatusCodes.Status204NoContent)
         .ProducesValidationProblem()
         .Produces(StatusCodes.Status401Unauthorized)
-        .Produces(StatusCodes.Status404NotFound);
+        .Produces(StatusCodes.Status404NotFound)
+        .AddOpenApiOperationTransformer((operation, context, cancelToken) =>
+        {
+            // TODO: document enum appropriately, in a dedicated swagger field
+            operation?.Description = RuneEndpointNames.RuneShapeEnumDescription;
+            return Task.CompletedTask;
+        });
     }
 }
 

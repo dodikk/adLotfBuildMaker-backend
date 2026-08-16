@@ -55,10 +55,17 @@ public static class GetSingleRuneEndpoint
                 );
             }
         )
+        
         .RequireAuthorization()
         .Produces<CreateRuneResponseDto>(StatusCodes.Status201Created)
         .ProducesValidationProblem()
-        .Produces(StatusCodes.Status401Unauthorized);
+        .Produces(StatusCodes.Status401Unauthorized)
+        .AddOpenApiOperationTransformer((operation, context, cancelToken) =>
+        {
+            // TODO: document enum appropriately, in a dedicated swagger field
+            operation?.Description = RuneEndpointNames.RuneShapeEnumDescription;
+            return Task.CompletedTask;
+        });
     }
 }
 

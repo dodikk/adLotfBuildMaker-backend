@@ -35,6 +35,12 @@ public static class GetSingleRuneEndpoint
         )
         .WithName(RuneEndpointNames.GetSingleRune)
         .Produces<RuneDetailsDto>()
-        .Produces(StatusCodes.Status404NotFound);
+        .Produces(StatusCodes.Status404NotFound)
+        .AddOpenApiOperationTransformer((operation, context, cancelToken) =>
+        {
+            // TODO: document enum appropriately, in a dedicated swagger field
+            operation?.Description = RuneEndpointNames.RuneShapeEnumDescription;
+            return Task.CompletedTask;
+        });
     }
 }
