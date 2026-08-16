@@ -109,14 +109,14 @@ public static class DataExtensions
             context.Set<Rune>().AddRange(
                 new Rune
                 {
-                      RuneShape = RuneShapesEnum.StrengthRune
+                      RuneShape = RuneShapesEnum.DexterityRune
                     , Name  = "ATARUX"
                     , WeaponEffectText = "Increasess rate of Poison buildup."
                     , ShieldEffectText = "Increasess resistance to Poison."
                 }
                 , new Rune
                 {
-                      RuneShape = RuneShapesEnum.StrengthRune
+                      RuneShape = RuneShapesEnum.DexterityRune
                     , Name  = "DIMEXUS"
                     , WeaponEffectText = "Increases physical damage while dual-wielding."
                     , ShieldEffectText = "Increases stamina regeneration rate."
