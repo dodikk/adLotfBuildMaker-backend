@@ -1,5 +1,6 @@
 using Azure.Core;
 using Microsoft.EntityFrameworkCore;
+using adLotfBuildMaker.Api.Models.Runes;
 
 namespace adLotfBuildMaker.Api.Data;
 
@@ -42,7 +43,11 @@ public static class DataExtensions
 
     private static DbContextOptionsBuilder ConfigureDbContext(DbContextOptionsBuilder options)
     {
-        return options;
+        return options .UseAsyncSeeding(async (context, _, cancellationToken) =>
+        {
+            SeedRunes(context);
+            await context.SaveChangesAsync(cancellationToken);
+        });
 
         // return options
         // .UseSeeding((context, _) =>
@@ -74,6 +79,61 @@ public static class DataExtensions
         //     }
         // });
     }
+
+    private static void SeedRunes(DbContext context)
+    {
+        void SeedStrengthRunes()
+        {
+            context.Set<Rune>().AddRange(
+                new Rune
+                {
+                      RuneShape = RuneShapesEnum.StrengthRune
+                    , Name  = "ATIV"
+                    , WeaponEffectText = "Increasess Strength scaling."
+                    , ShieldEffectText = "Increasess Strength attribute slightly."
+                }
+                , new Rune
+                {
+                      RuneShape = RuneShapesEnum.StrengthRune
+                    , Name  = "IXON"
+                    , WeaponEffectText = "Increases physical damage."
+                    , ShieldEffectText = "Increases physical defence."
+                }
+
+                // TODO: add more from fextra wiki
+            );
+        }
+
+        void SeedDexRunes()
+        {
+            context.Set<Rune>().AddRange(
+                new Rune
+                {
+                      RuneShape = RuneShapesEnum.StrengthRune
+                    , Name  = "ATARUX"
+                    , WeaponEffectText = "Increasess rate of Poison buildup."
+                    , ShieldEffectText = "Increasess resistance to Poison."
+                }
+                , new Rune
+                {
+                      RuneShape = RuneShapesEnum.StrengthRune
+                    , Name  = "DIMEXUS"
+                    , WeaponEffectText = "Increases physical damage while dual-wielding."
+                    , ShieldEffectText = "Increases stamina regeneration rate."
+                }
+
+                // TODO: add more from fextra wiki
+            );
+        }
+
+
+        if (!context.Set<Rune>().Any())
+        {
+            SeedStrengthRunes();
+            SeedDexRunes();
+        }
+    }
+
     //
     // private static void SeedCategories(DbContext context)
     // {
