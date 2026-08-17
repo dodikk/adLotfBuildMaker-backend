@@ -1,6 +1,8 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/adLotfBuildMaker.Api/adLotfBuildMaker.Api.csproj" />
+    <Project Path="src/adLotfBuildMaker.Api.Test/adLotfBuildMaker.Api.Test.csproj" />
+
     <Project Path="src/adLotfBuildMaker.AppHost/adLotfBuildMaker.AppHost.csproj" />
     <Project Path="src/adLotfBuildMaker.ServiceDefaults/adLotfBuildMaker.ServiceDefaults.csproj" />
   </Folder>
