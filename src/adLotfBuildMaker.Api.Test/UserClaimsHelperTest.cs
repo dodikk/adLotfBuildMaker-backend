@@ -14,14 +14,14 @@ public class UserClaimsHelperTest
               type: JwtRegisteredClaimNames.Email
             , value: "bb@bb.bb"
         );
-        _wikiEditorUserClaims = new []
-        {
-                _wikiUserEmailClaim
+        _wikiEditorUserClaims = 
+        [
+              _wikiUserEmailClaim
             , new Claim(
                 type: "realm_access", 
                 value: _realmRolesPrivileged
             )
-        };
+        ];
 
         _wikiEditorUser = new Mock<ClaimsPrincipal>();
         _wikiEditorUser
@@ -36,14 +36,14 @@ public class UserClaimsHelperTest
               type: JwtRegisteredClaimNames.Email
             , value: "aa@aa.aa"
         );
-        _regularUserClaims = new []
-        {
+        _regularUserClaims = 
+        [
               _regularUserEmailClaim
             , new Claim(
                 type: "realm_access"
                 , value: _realmRolesRegular
             )
-        };
+        ];
         _regularUser = new Mock<ClaimsPrincipal>();
         _regularUser
             .Setup(regularUser => regularUser.Claims)
@@ -60,6 +60,18 @@ public class UserClaimsHelperTest
         _emptyClaimsBadUser
             .Setup(user => user.FindFirst(It.IsAny<string>()))
             .Returns(_claimNotFound);
+
+        var badUserEmailClaim = new Claim(
+              type: JwtRegisteredClaimNames.Email
+            , value: "qq@qq.qq"
+        );
+        _badUserWithEmail = new Mock<ClaimsPrincipal>();
+        _badUserWithEmail
+            .Setup(regularUser => regularUser.Claims)
+            .Returns([badUserEmailClaim]);
+        _badUserWithEmail
+            .Setup(user => user.FindFirst(It.IsAny<string>()))
+            .Returns(badUserEmailClaim);
     }
 
     [TearDown]
@@ -112,6 +124,60 @@ public class UserClaimsHelperTest
         );
     }
 
+    [Test]
+    public void TestWikiUserHasWikiAccessGranted()
+    {
+        Assert.That(
+              UserClaimsHelper.CheckIsWikiAccessGranted(_wikiEditorUser!.Object)
+            , Is.True    
+        );
+    }
+
+    [Test]
+    public void TestWikiUserHasBuildsAccessGranted()
+    {
+        Assert.That(
+              UserClaimsHelper.CheckIsBuildsAccessGranted(_wikiEditorUser!.Object)
+            , Is.True    
+        );
+    }
+
+    [Test]
+    public void TestRegularUserDeniedWikiAccess()
+    {
+        Assert.That(
+              UserClaimsHelper.CheckIsWikiAccessGranted(_regularUser!.Object)
+            , Is.False    
+        );
+    }
+
+    [Test]
+    public void TestRegularUserHasBuildsAccessGranted()
+    {
+        Assert.That(
+              UserClaimsHelper.CheckIsBuildsAccessGranted(_regularUser!.Object)
+            , Is.True    
+        );
+    }
+
+    [Test]
+    public void TestUserWithoutRealmAccessClaimDeniedWikiAccess()
+    {
+        Assert.That(
+              UserClaimsHelper.CheckIsWikiAccessGranted(_badUserWithEmail!.Object)
+            , Is.False    
+        );
+    }
+
+    [Test]
+    public void TestUserWithoutRealmAccessClaimDeniedBuildsAccess()
+    {
+        Assert.That(
+              UserClaimsHelper.CheckIsBuildsAccessGranted(_badUserWithEmail!.Object)
+            , Is.False    
+        );
+    }
+
 
     // lang=json
     private const string _realmRolesPrivileged = 
@@ -149,4 +215,7 @@ public class UserClaimsHelperTest
 
     private Mock<ClaimsPrincipal>? _emptyClaimsBadUser;
     private static Claim? _claimNotFound = null;
+
+
+    private Mock<ClaimsPrincipal>? _badUserWithEmail;
 }
