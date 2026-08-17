@@ -3,6 +3,7 @@ using System.Security.Claims;
 using adLotfBuildMaker.Api.Data;
 using adLotfBuildMaker.Api.Features.Runes.Constants;
 using adLotfBuildMaker.Api.Models.Runes;
+using Microsoft.AspNetCore.Identity;
 
 namespace adLotfBuildMaker.Api.Features.Runes.CreateRune;
 
@@ -20,8 +21,8 @@ public static class GetSingleRuneEndpoint
                 , ClaimsPrincipal user
             ) =>
             {
-                var userEmail = user?.FindFirstValue(JwtRegisteredClaimNames.Email);
-                if (string.IsNullOrEmpty(userEmail))
+                bool isWikiAccessBad = !UserClaimsHelper.CheckIsWikiAccessGranted(user);
+                if (isWikiAccessBad)
                 {
                     return Results.Unauthorized();
                 }

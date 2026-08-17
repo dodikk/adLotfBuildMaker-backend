@@ -22,8 +22,8 @@ public static class UpdateSingleRuneEndpoint
                 , ClaimsPrincipal user
             ) =>
             {
-                var userEmail = user?.FindFirstValue(JwtRegisteredClaimNames.Email);
-                if (string.IsNullOrEmpty(userEmail))
+                bool isWikiAccessBad = !UserClaimsHelper.CheckIsWikiAccessGranted(user);
+                if (isWikiAccessBad)
                 {
                     return Results.Unauthorized();
                 }
