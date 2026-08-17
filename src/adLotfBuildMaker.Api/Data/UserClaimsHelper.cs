@@ -28,7 +28,7 @@ public static class UserClaimsHelper
         return isBuildsRoleOk;
     }
 
-    private static bool IsUserHasRealmRole(
+    public static bool IsUserHasRealmRole(
           ClaimsPrincipal user
         , string nameOfRole
     )
@@ -52,7 +52,7 @@ public static class UserClaimsHelper
         return result;
     }
 
-    private static bool CheckIsUserLoginValid(this ClaimsPrincipal user)
+    public static bool CheckIsUserLoginValid(this ClaimsPrincipal user)
     {
         if (user is null)
         {
