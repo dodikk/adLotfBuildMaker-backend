@@ -44,6 +44,7 @@ public static class GetSingleRuneEndpoint
 
                         return Results.Ok(result);
                     }
+                    , tags: [RuneEndpointNames.CacheTagRuneApi]
                 );
             }
         )

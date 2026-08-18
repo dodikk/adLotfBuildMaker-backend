@@ -57,7 +57,11 @@ public static class GetMultipleRunesEndpoint
                         .ToListAsync(cacheOpCancelToken);
 
                         return result;
-                    });
+                    },
+                    tags: [
+                          RuneEndpointNames.CacheTagRuneList
+                        , RuneEndpointNames.CacheTagRuneApi
+                    ]);
             }
         )
         .Produces<List<RuneSummaryDto>>()

@@ -1,9 +1,8 @@
-using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using adLotfBuildMaker.Api.Data;
 using adLotfBuildMaker.Api.Features.Runes.Constants;
 using adLotfBuildMaker.Api.Models.Runes;
-using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Caching.Hybrid;
 
 namespace adLotfBuildMaker.Api.Features.Runes.CreateRune;
 
@@ -17,8 +16,9 @@ public static class GetSingleRuneEndpoint
             "/", 
             async (
                   adLotfBuildMakerContext dbContext
-                , CreateRuneRequestDto apiRequest
-                , ClaimsPrincipal user
+                , HybridCache             cache
+                , CreateRuneRequestDto    apiRequest
+                , ClaimsPrincipal         user
             ) =>
             {
                 bool isWikiAccessBad = !UserClaimsHelper.CheckIsWikiAccessGranted(user);
@@ -31,9 +31,9 @@ public static class GetSingleRuneEndpoint
 
                 var newRuneEntity = new Rune
                 {
-                      Id = idOfNewRune
-                    , Name = apiRequest.Name
-                    , RuneShape = RuneShapesEnumCasting.ParseFromApiString(apiRequest.RuneShape)
+                      Id               = idOfNewRune
+                    , Name             = apiRequest.Name
+                    , RuneShape        = RuneShapesEnumCasting.ParseFromApiString(apiRequest.RuneShape)
                     , WeaponEffectText = apiRequest.WeaponEffectText
                     , ShieldEffectText = apiRequest.ShieldEffectText
                 }; 
@@ -41,18 +41,20 @@ public static class GetSingleRuneEndpoint
                 dbContext.Runes.Add(newRuneEntity);
                 await dbContext.SaveChangesAsync();
 
+                await RunesApiCacheHelper.RefreshCachesOnRuneUpdatedAsync(newRuneEntity, cache);
+
                 var result = new CreateRuneResponseDto(
-                      Id: idOfNewRune
-                    , Name: apiRequest.Name
-                    , RuneShape: apiRequest.RuneShape
+                      Id              : idOfNewRune
+                    , Name            : apiRequest.Name
+                    , RuneShape       : apiRequest.RuneShape
                     , WeaponEffectText: apiRequest.WeaponEffectText
                     , ShieldEffectText: apiRequest.ShieldEffectText
                 );
                 
                 return Results.CreatedAtRoute(
-                      routeName: RuneEndpointNames.GetSingleRune
+                      routeName  : RuneEndpointNames.GetSingleRune
                     , routeValues: new { id = idOfNewRune }
-                    , value: result 
+                    , value      : result 
                 );
             }
         )

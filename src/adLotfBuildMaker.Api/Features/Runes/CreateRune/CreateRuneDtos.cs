@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 namespace adLotfBuildMaker.Api.Features.Runes.CreateRune;
 
  public record CreateRuneRequestDto(
-      [Required][StringLength(50)] string Name
+      [Required][StringLength(50  )] string Name
     , [Required][StringLength(1000)] string WeaponEffectText
     , [Required][StringLength(1000)] string ShieldEffectText
     , 
@@ -23,7 +23,7 @@ namespace adLotfBuildMaker.Api.Features.Runes.CreateRune;
  );
 
 public record CreateRuneResponseDto(
-      Guid Id
+      Guid   Id
     , string Name
     , string WeaponEffectText
     , string ShieldEffectText

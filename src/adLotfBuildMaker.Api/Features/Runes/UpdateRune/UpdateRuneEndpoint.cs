@@ -4,6 +4,7 @@ using adLotfBuildMaker.Api.Data;
 using adLotfBuildMaker.Api.Features.Items.UpdateRune;
 using adLotfBuildMaker.Api.Features.Runes.Constants;
 using adLotfBuildMaker.Api.Models.Runes;
+using Microsoft.Extensions.Caching.Hybrid;
 
 namespace adLotfBuildMaker.Api.Features.Runes.CreateRune;
 
@@ -17,9 +18,10 @@ public static class UpdateSingleRuneEndpoint
             "/{id}", 
             async (
                   adLotfBuildMakerContext dbContext
-                , UpdateRuneRequestDto apiRequest
-                , Guid id
-                , ClaimsPrincipal user
+                , HybridCache             cache
+                , UpdateRuneRequestDto    apiRequest
+                , Guid                    id
+                , ClaimsPrincipal         user
             ) =>
             {
                 bool isWikiAccessBad = !UserClaimsHelper.CheckIsWikiAccessGranted(user);
@@ -34,12 +36,13 @@ public static class UpdateSingleRuneEndpoint
                     return Results.NotFound();
                 }
 
-                existingRune.Name = apiRequest.Name;
-                existingRune.RuneShape =  RuneShapesEnumCasting.ParseFromApiString(apiRequest.RuneShape);
+                existingRune.Name             = apiRequest.Name;
+                existingRune.RuneShape        =  RuneShapesEnumCasting.ParseFromApiString(apiRequest.RuneShape);
                 existingRune.WeaponEffectText = apiRequest.WeaponEffectText;
                 existingRune.ShieldEffectText = apiRequest.ShieldEffectText;
 
                 await dbContext.SaveChangesAsync();
+                await RunesApiCacheHelper.RefreshCachesOnRuneUpdatedAsync(existingRune, cache);
 
                 return Results.NoContent();
             }
