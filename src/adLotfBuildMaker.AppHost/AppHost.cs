@@ -2,6 +2,8 @@ using Projects;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
+// === configure database
+//
 var postgres = 
 builder
     .AddAzurePostgresFlexibleServer("postgres")
@@ -14,12 +16,18 @@ builder
         });
     });
 
-var adLotfBuildMakerDb = postgres.AddDatabase("adLotfBuildMakerDB", "adLotfBuildMaker");
+var adLotfBuildMakerDb = postgres.AddDatabase(
+      name        : "adLotfBuildMakerDB"
+    , databaseName: "adLotfBuildMaker"
+);
 
+
+// === configure auth (keycloak)
+//
 var keycloakPassword = builder.AddParameter(
-    "KeycloakPassword"
+      name  : "KeycloakPassword"
     , secret: true
-    , value: "admin"
+    , value : "admin"
 );
 
 int? keycloakPort = builder.ExecutionContext.IsRunMode ? 8080 : null;
@@ -36,6 +44,9 @@ var keycloakAuthority = ReferenceExpression.Create(
     $"{keycloak.GetEndpoint("http").Property(EndpointProperty.Url)}/realms/adlotfbuildmaker"
 );
 
+
+// === combine all together
+//
 builder.AddProject<adLotfBuildMaker_Api>("adlotfbuildmaker-api")
         .WithReference(adLotfBuildMakerDb)
         .WaitFor(adLotfBuildMakerDb)
@@ -54,6 +65,8 @@ builder.AddProject<adLotfBuildMaker_Api>("adlotfbuildmaker-api")
         .WithExternalHttpEndpoints()
         .WithHttpHealthCheck("/health/ready");
 
+// === post-processing settings
+//
 if (builder.ExecutionContext.IsRunMode)
 {
     keycloak.WithDataVolume()
@@ -82,6 +95,8 @@ if (builder.ExecutionContext.IsPublishMode)
             .WithEndpoint("http", e => e.IsExternal = true);
 }
 
+// === deploy and run
+//
 builder.AddAzureContainerAppEnvironment("cae");
 
 builder.Build().Run();
