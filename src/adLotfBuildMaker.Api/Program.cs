@@ -6,6 +6,7 @@ using adLotfBuildMaker.Api.Shared.OpenApi;
 using adLotfBuildMaker.Api.Shared.Authentication;
 using Microsoft.AspNetCore.HttpLogging;
 using adLotfBuildMaker.Api.Features.Runes;
+using Microsoft.Extensions.Caching.Hybrid;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +18,19 @@ builder.Services.AddProblemDetails()
 var credential = new DefaultAzureCredential(new DefaultAzureCredentialOptions
 {
     ManagedIdentityClientId = builder.Configuration["AZURE_CLIENT_ID"]
+});
+
+builder.AddRedisClient(connectionName: "redis-for-game-wiki");
+builder.Services.AddHybridCache(hybridCacheOptions =>
+{
+    hybridCacheOptions.DefaultEntryOptions = 
+        new HybridCacheEntryOptions
+        {
+            // TODO: [cache] tune these values for app use-case
+            // 
+            Expiration           = TimeSpan.FromMinutes(60),
+            LocalCacheExpiration = TimeSpan.FromMinutes(10),
+        };
 });
 
 builder.AddadLotfBuildMakerNpgsql<adLotfBuildMakerContext>("adLotfBuildMakerDB", credential);
