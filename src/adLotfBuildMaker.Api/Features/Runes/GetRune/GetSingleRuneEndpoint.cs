@@ -1,6 +1,7 @@
 using adLotfBuildMaker.Api.Data;
 using adLotfBuildMaker.Api.Features.Runes.Constants;
 using adLotfBuildMaker.Api.Models.Runes;
+using Microsoft.Extensions.Caching.Hybrid;
 
 namespace adLotfBuildMaker.Api.Features.Runes.GetRune;
 
@@ -12,25 +13,38 @@ public static class GetSingleRuneEndpoint
         mapGroup.MapGet(
             "/{id}", 
             async (
-                  Guid id
+                  Guid                    id
                 , adLotfBuildMakerContext dbContext
+                , HybridCache             cache
             ) =>
             {
-                var dbRune = await dbContext.Runes.FindAsync(id);
-                if (dbRune is null)
-                {
-                    return Results.NotFound();
-                }
-
-                var result = new RuneDetailsDto(
-                      Id: dbRune.Id
-                    , Name: dbRune.Name
-                    , WeaponEffectText: dbRune.WeaponEffectText
-                    , ShieldEffectText: dbRune.ShieldEffectText
-                    , RuneShape: dbRune.RuneShape.ToApiString()
+                string cacheKey = string.Format(
+                      RuneEndpointNames.CacheKeyFormatSingleRune
+                    , id
                 );
 
-                return Results.Ok(result);
+                return await cache.GetOrCreateAsync(
+                      cacheKey
+                    , factory: async cacheOpCancelToken =>
+                    {
+
+                        var dbRune = await dbContext.Runes.FindAsync(id);
+                        if (dbRune is null)
+                        {
+                            return Results.NotFound();
+                        }
+
+                        var result = new RuneDetailsDto(
+                              Id              : dbRune.Id
+                            , Name            : dbRune.Name
+                            , WeaponEffectText: dbRune.WeaponEffectText
+                            , ShieldEffectText: dbRune.ShieldEffectText
+                            , RuneShape       : dbRune.RuneShape.ToApiString()
+                        );
+
+                        return Results.Ok(result);
+                    }
+                );
             }
         )
         .WithName(RuneEndpointNames.GetSingleRune)
