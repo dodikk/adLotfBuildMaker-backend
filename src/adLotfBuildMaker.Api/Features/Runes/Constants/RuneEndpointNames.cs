@@ -14,4 +14,7 @@ public static class RuneEndpointNames
     public const string CacheKeyFormatRuneListSearch = @"runes?RuneShape={0}&WeaponId={1}";
 
     public const string CacheKeyFormatSingleRune = @"single_rune?id={0}";
+
+    public const string CacheTagRuneList = "all_runes_tag";
+    public const string CacheTagRuneApi = "runes_tag";
 }  
