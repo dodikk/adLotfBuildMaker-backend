@@ -21,6 +21,14 @@ var adLotfBuildMakerDb = postgres.AddDatabase(
     , databaseName: "adLotfBuildMaker"
 );
 
+// === configure redis cache
+var redisCacheForWiki = 
+builder
+    .AddRedis(name: "redis-for-game-wiki")
+    .WithDataVolume(isReadOnly: false)
+    .WithRedisInsight()
+    .WithRedisCommander();
+// builder.AddRedis(name: "redis-for-game-builds");
 
 // === configure auth (keycloak)
 //
@@ -48,6 +56,7 @@ var keycloakAuthority = ReferenceExpression.Create(
 // === combine all together
 //
 builder.AddProject<adLotfBuildMaker_Api>("adlotfbuildmaker-api")
+        .WithReference(redisCacheForWiki)
         .WithReference(adLotfBuildMakerDb)
         .WaitFor(adLotfBuildMakerDb)
         .WithEnvironment("Auth__Authority", keycloakAuthority)
