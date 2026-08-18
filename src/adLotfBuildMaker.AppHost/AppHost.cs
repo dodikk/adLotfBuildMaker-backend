@@ -4,18 +4,31 @@ var builder = DistributedApplication.CreateBuilder(args);
 
 // === configure database
 //
-var postgres = 
-builder
-    .AddAzurePostgresFlexibleServer("postgres")
-    .RunAsContainer(postgres =>
+
+// local docker image, suggested by qwen ai
+var postgres = builder
+    .AddPostgres("postgres")
+    .WithDataVolume()
+    .WithPgAdmin(pgAdmin =>
     {
-        postgres.WithDataVolume();
-        postgres.WithPgAdmin(pgAdmin =>
-        {
-            pgAdmin.WithHostPort(5050);
-        });
+        pgAdmin.WithHostPort(5050);
     });
 
+// template generated, fails with redis
+//
+// var postgres = 
+// builder
+//     .AddAzurePostgresFlexibleServer("postgres")
+//     .RunAsContainer(postgres =>
+//     {
+//         postgres.WithDataVolume();
+//         postgres.WithPgAdmin(pgAdmin =>
+//         {
+//             pgAdmin.WithHostPort(5050);
+//         });
+//     });
+    
+    
 var adLotfBuildMakerDb = postgres.AddDatabase(
       name        : "adLotfBuildMakerDB"
     , databaseName: "adLotfBuildMaker"
@@ -82,30 +95,33 @@ if (builder.ExecutionContext.IsRunMode)
             .WithRealmImport("./realms");
 }
 
-if (builder.ExecutionContext.IsPublishMode)
-{
-    var postgresUser = builder.AddParameter("PostgresUser", value: "postgres");
-    var postgresPassword = builder.AddParameter("PostgresPassword", secret: true);
-    postgres.WithPasswordAuthentication(userName: postgresUser, password: postgresPassword);
 
-    var keycloakDb = postgres.AddDatabase("keycloakDB", "keycloak");
-
-    var keycloakDbUrl = ReferenceExpression.Create(
-        $"jdbc:postgresql://{postgres.Resource.HostName}/{keycloakDb.Resource.DatabaseName}"
-    );
-
-    keycloak.WithEnvironment("KC_HTTP_ENABLED", "true")
-            .WithEnvironment("KC_PROXY_HEADERS", "xforwarded")
-            .WithEnvironment("KC_HOSTNAME_STRICT", "false")
-            .WithEnvironment("KC_DB", "postgres")
-            .WithEnvironment("KC_DB_URL", keycloakDbUrl)
-            .WithEnvironment("KC_DB_USERNAME", postgresUser)
-            .WithEnvironment("KC_DB_PASSWORD", postgresPassword)
-            .WithEndpoint("http", e => e.IsExternal = true);
-}
+// TODO: uncomment after fixing conflicts of redis and AddAzurePostgresFlexibleServer
+// 
+// if (builder.ExecutionContext.IsPublishMode)
+// {
+//     var postgresUser = builder.AddParameter("PostgresUser", value: "postgres");
+//     var postgresPassword = builder.AddParameter("PostgresPassword", secret: true);
+//     postgres.WithPasswordAuthentication(userName: postgresUser, password: postgresPassword);
+//
+//     var keycloakDb = postgres.AddDatabase("keycloakDB", "keycloak");
+//
+//     var keycloakDbUrl = ReferenceExpression.Create(
+//         $"jdbc:postgresql://{postgres.Resource.HostName}/{keycloakDb.Resource.DatabaseName}"
+//     );
+//
+//     keycloak.WithEnvironment("KC_HTTP_ENABLED", "true")
+//             .WithEnvironment("KC_PROXY_HEADERS", "xforwarded")
+//             .WithEnvironment("KC_HOSTNAME_STRICT", "false")
+//             .WithEnvironment("KC_DB", "postgres")
+//             .WithEnvironment("KC_DB_URL", keycloakDbUrl)
+//             .WithEnvironment("KC_DB_USERNAME", postgresUser)
+//             .WithEnvironment("KC_DB_PASSWORD", postgresPassword)
+//             .WithEndpoint("http", e => e.IsExternal = true);
+// }
 
 // === deploy and run
 //
-builder.AddAzureContainerAppEnvironment("cae");
+// builder.AddAzureContainerAppEnvironment("cae");
 
 builder.Build().Run();
