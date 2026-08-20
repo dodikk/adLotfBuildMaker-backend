@@ -41,6 +41,7 @@ builder
     .WithDataVolume(isReadOnly: false)
     .WithRedisInsight()
     .WithRedisCommander();
+// TODO: maybe add a separate instance for advanced scenario
 // builder.AddRedis(name: "redis-for-game-builds");
 
 // === configure auth (keycloak)
@@ -71,6 +72,7 @@ var keycloakAuthority = ReferenceExpression.Create(
 var apiProject = 
 builder.AddProject<adLotfBuildMaker_Api>("adlotfbuildmaker-api")
         .WithReference(redisCacheForWiki)
+        .WaitFor(redisCacheForWiki)
         .WithReference(adLotfBuildMakerDb)
         .WaitFor(adLotfBuildMakerDb)
         .WithEnvironment("Auth__Authority", keycloakAuthority)
