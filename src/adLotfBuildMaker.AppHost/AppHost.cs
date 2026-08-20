@@ -1,5 +1,8 @@
 using Projects;
 
+// TODO: study and apply this article
+// https://anthonysimmon.com/dotnet-aspire-non-localhost-endpoints/
+
 var builder = DistributedApplication.CreateBuilder(args);
 
 // === configure database
@@ -92,7 +95,7 @@ builder.AddProject<adLotfBuildMaker_Api>("adlotfbuildmaker-api")
 
 builder
     .AddViteApp(
-          name: "vue"
+          name: "adlotfbuildmaker-frontend-vue"
         , appDirectory: "../../../adLotfBuildMaker.FrontEnd.vue"
     )
     .WithReference(apiProject)
