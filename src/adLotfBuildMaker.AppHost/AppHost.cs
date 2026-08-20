@@ -68,6 +68,7 @@ var keycloakAuthority = ReferenceExpression.Create(
 
 // === combine all together
 //
+var apiProject = 
 builder.AddProject<adLotfBuildMaker_Api>("adlotfbuildmaker-api")
         .WithReference(redisCacheForWiki)
         .WithReference(adLotfBuildMakerDb)
@@ -86,6 +87,14 @@ builder.AddProject<adLotfBuildMaker_Api>("adlotfbuildmaker-api")
         })
         .WithExternalHttpEndpoints()
         .WithHttpHealthCheck("/health/ready");
+
+builder
+    .AddViteApp(
+          name: "vue"
+        , appDirectory: "../../../adLotfBuildMaker.FrontEnd.vue"
+    )
+    .WithReference(apiProject)
+    .WaitFor(apiProject);
 
 // === post-processing settings
 //
