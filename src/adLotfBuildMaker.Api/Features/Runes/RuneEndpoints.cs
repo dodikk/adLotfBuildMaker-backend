@@ -9,7 +9,7 @@ public static class ItemsEndpoints
 {
     public static void MapRunesApi(this IEndpointRouteBuilder app)
     {
-        var group = app.MapGroup("/runes");
+        var group = app.MapGroup("api/v1/runes");
 
         group.MapGetMultipleRunes();
         group.MapGetSingleRune();
