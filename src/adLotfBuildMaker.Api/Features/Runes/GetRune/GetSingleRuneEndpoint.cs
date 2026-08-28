@@ -18,22 +18,23 @@ public static class GetSingleRuneEndpoint
                 , HybridCache             cache
             ) =>
             {
+                // TODO: why getting http500 response?
                 string cacheKey = string.Format(
                       RuneEndpointNames.CacheKeyFormatSingleRune
                     , id
                 );
-
+        
                 return await cache.GetOrCreateAsync(
                       cacheKey
                     , factory: async cacheOpCancelToken =>
                     {
-
+        
                         var dbRune = await dbContext.Runes.FindAsync(id);
                         if (dbRune is null)
                         {
-                            return Results.NotFound();
+                            return null;
                         }
-
+        
                         var result = new RuneDetailsDto(
                               Id              : dbRune.Id
                             , Name            : dbRune.Name
@@ -41,13 +42,39 @@ public static class GetSingleRuneEndpoint
                             , ShieldEffectText: dbRune.ShieldEffectText
                             , RuneShape       : dbRune.RuneShape.ToApiString()
                         );
-
-                        return Results.Ok(result);
+        
+                        return result;
                     }
                     , tags: [RuneEndpointNames.CacheTagRuneApi]
                 );
             }
         )
+
+        // mapGroup.MapGet(
+        //     "/{id}", 
+        //     async (
+        //           Guid                    id
+        //         , adLotfBuildMakerContext dbContext
+        //         , HybridCache             cache
+        //     ) =>
+        //     {
+        //         var dbRune = await dbContext.Runes.FindAsync(id);
+        //         if (dbRune is null)
+        //         {
+        //             return Results.NotFound();
+        //         }
+        //
+        //         var result = new RuneDetailsDto(
+        //                 Id              : dbRune.Id
+        //             , Name            : dbRune.Name
+        //             , WeaponEffectText: dbRune.WeaponEffectText
+        //             , ShieldEffectText: dbRune.ShieldEffectText
+        //             , RuneShape       : dbRune.RuneShape.ToApiString()
+        //         );
+        //
+        //         return Results.Ok(result);
+        //     }
+        // )
         .WithName(RuneEndpointNames.GetSingleRune)
         .Produces<RuneDetailsDto>()
         .Produces(StatusCodes.Status404NotFound)
