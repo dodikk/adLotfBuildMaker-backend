@@ -98,6 +98,8 @@ builder
           name: "adlotfbuildmaker-frontend-vue"
         , appDirectory: "../../../adLotfBuildMaker.FrontEnd.vue"
     )
+    .WithExternalHttpEndpoints()
+    .WithHttpsEndpoint(isProxied: false, port: 3000)
     .WithReference(apiProject)
     .WaitFor(apiProject);
 
