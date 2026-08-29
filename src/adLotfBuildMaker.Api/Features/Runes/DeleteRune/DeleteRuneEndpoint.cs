@@ -37,6 +37,7 @@ public static class DeleteRuneEndpoint
         })
         .RequireAuthorization()
         .Produces(StatusCodes.Status204NoContent)
-        .Produces(StatusCodes.Status401Unauthorized);
+        .Produces(StatusCodes.Status401Unauthorized)
+        .WithRequestTimeout(policyName: "api-write");
     }
 }

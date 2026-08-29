@@ -70,6 +70,7 @@ public static class GetMultipleRunesEndpoint
             // TODO: document enum appropriately, in a dedicated swagger field
             operation?.Description = RuneEndpointNames.RuneShapeEnumDescription;
             return Task.CompletedTask;
-        });
+        })
+        .WithRequestTimeout(policyName: "api-read");
     }
 }

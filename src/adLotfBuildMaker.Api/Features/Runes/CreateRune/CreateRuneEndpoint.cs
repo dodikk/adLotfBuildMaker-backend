@@ -57,8 +57,7 @@ public static class GetSingleRuneEndpoint
                     , value      : result 
                 );
             }
-        )
-        
+        )        
         .RequireAuthorization()
         .Produces<CreateRuneResponseDto>(StatusCodes.Status201Created)
         .ProducesValidationProblem()
@@ -68,7 +67,8 @@ public static class GetSingleRuneEndpoint
             // TODO: document enum appropriately, in a dedicated swagger field
             operation?.Description = RuneEndpointNames.RuneShapeEnumDescription;
             return Task.CompletedTask;
-        });
+        })
+        .WithRequestTimeout(policyName: "api-write");
     }
 }
 

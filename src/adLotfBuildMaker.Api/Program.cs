@@ -15,6 +15,15 @@ builder.AddServiceDefaults();
 builder.Services.AddProblemDetails()
                 .AddExceptionHandler<GlobalExceptionHandler>();
 
+builder.Services.AddRequestTimeouts(
+    options =>
+    {
+        options.AddPolicy("api-read", TimeSpan.FromSeconds(3));
+        options.AddPolicy("api-write", TimeSpan.FromSeconds(5));
+        // options.AddPolicy("api-blob", TimeSpan.FromSeconds(120));
+    }
+);
+
 var credential = new DefaultAzureCredential(new DefaultAzureCredentialOptions
 {
     ManagedIdentityClientId = builder.Configuration["AZURE_CLIENT_ID"]
@@ -87,6 +96,7 @@ else
 }
 
 app.UseStatusCodePages();
+app.UseRequestTimeouts();
 
 await app.MigrateDbAsync();
 

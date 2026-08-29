@@ -57,7 +57,8 @@ public static class UpdateSingleRuneEndpoint
             // TODO: document enum appropriately, in a dedicated swagger field
             operation?.Description = RuneEndpointNames.RuneShapeEnumDescription;
             return Task.CompletedTask;
-        });
+        })
+        .WithRequestTimeout(policyName: "api-write");
     }
 }
 
