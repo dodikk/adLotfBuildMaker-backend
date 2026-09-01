@@ -7,6 +7,7 @@ using adLotfBuildMaker.Api.Shared.Authentication;
 using Microsoft.AspNetCore.HttpLogging;
 using adLotfBuildMaker.Api.Features.Runes;
 using Microsoft.Extensions.Caching.Hybrid;
+using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -57,7 +58,21 @@ builder.Services.ConfigureOptions<JwtBearerOptionsSetup>();
 // Then add the authentication services
 builder.Services
     .AddAuthentication()
-    .AddJwtBearer();
+    .AddJwtBearer(bearerOptions =>
+    {
+        bearerOptions.TokenValidationParameters = new TokenValidationParameters
+        {
+            //
+            // TODO: rewrite properly with appsettings.json 
+            // temporary workaround for http401 errors from vue front-end
+            // 
+            ValidAudiences = [
+                  "account"
+                , "adlotfbuildmaker-api"
+                , "adlotfbuildmaker-vue-app"
+            ]
+        };
+    });
 
 builder.Services.AddAuthorizationBuilder();
 
