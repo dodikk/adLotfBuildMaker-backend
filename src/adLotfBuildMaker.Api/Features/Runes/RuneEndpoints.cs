@@ -16,5 +16,6 @@ public static class ItemsEndpoints
         group.MapCreateSingleRune();
         group.MapUpdateSingleRune();
         group.MapDeleteRune();
+        group.MapDeleteMultipleRunes();
     }
 }

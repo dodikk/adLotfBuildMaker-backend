@@ -8,9 +8,39 @@ namespace adLotfBuildMaker.Api.Features.Runes.DeleteRune;
 
 public static class DeleteRuneEndpoint
 {
+    public static void MapDeleteMultipleRunes(this IEndpointRouteBuilder app)
+    {
+        app.MapPost("/delete-multiple", async (
+              DeleteMultipleRunesDto  apiRequest
+            , adLotfBuildMakerContext dbContext
+            , HybridCache             cache
+            , ClaimsPrincipal         user
+        ) =>
+        {
+            bool isWikiAccessBad = !UserClaimsHelper.CheckIsWikiAccessGranted(user);
+            if (isWikiAccessBad)
+            {
+                return Results.Unauthorized();
+            }
+
+            await dbContext.Runes
+                .Where(item =>
+                    apiRequest.RuneIdsMultiple.Contains(item.Id)
+                )
+                .ExecuteDeleteAsync();
+
+            // await cache.RemoveAsync(
+            //     string.Format(RuneEndpointNames.CacheKeyFormatSingleRune, id)
+            // );
+            await cache.RemoveByTagAsync(RuneEndpointNames.CacheTagRuneList);
+
+            return Results.NoContent();
+        });
+    }
+
+
     public static void MapDeleteRune(this IEndpointRouteBuilder app)
     {
-        // DELETE /items/122233-434d-43434....
         app.MapDelete("/{id}", async (
               Guid                    id
             , adLotfBuildMakerContext dbContext
